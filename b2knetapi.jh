@@ -1,0 +1,21 @@
+entity MovementsView {
+    datetime Instant,
+    conveyorCode String maxlength(10),
+    conveyorDescription String maxlength(50),
+    operation Integer required,
+    employeeCode String maxlength(20),
+    firstName String required maxlength(50),
+    lastName String required maxlength(50),
+    chipcode1 String maxlength(50),
+    chipcode2 String maxlength(50),
+    modelCode String maxlength(20),
+    modelDescription String required maxlength(100),
+    sizeCode String maxlength(20),
+    sizeDescription String required maxlength(50),
+    indicator Integer required
+}
+
+dto MovementsView with mapstruct
+service MovementsView with serviceClass
+paginate MovementsView with pagination
+
