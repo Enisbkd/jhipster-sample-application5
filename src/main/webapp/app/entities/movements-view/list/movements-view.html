@@ -1,0 +1,207 @@
+<div>
+  <h2 id="page-heading" data-cy="MovementsViewHeading">
+    <span jhiTranslate="jhipsterSampleApplication5App.movementsView.home.title">Movements Views</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined" />
+        <span jhiTranslate="jhipsterSampleApplication5App.movementsView.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-movements-view"
+        [routerLink]="['/movements-view/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="jhipsterSampleApplication5App.movementsView.home.createLabel">Create a new Movements View</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (movementsViews().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="jhipsterSampleApplication5App.movementsView.home.notFound">No Movements Views found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="datetime">
+              <div class="d-flex">
+                <span jhiTranslate="jhipsterSampleApplication5App.movementsView.datetime">Datetime</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="conveyorCode">
+              <div class="d-flex">
+                <span jhiTranslate="jhipsterSampleApplication5App.movementsView.conveyorCode">Conveyor Code</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="conveyorDescription">
+              <div class="d-flex">
+                <span jhiTranslate="jhipsterSampleApplication5App.movementsView.conveyorDescription">Conveyor Description</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="operation">
+              <div class="d-flex">
+                <span jhiTranslate="jhipsterSampleApplication5App.movementsView.operation">Operation</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="employeeCode">
+              <div class="d-flex">
+                <span jhiTranslate="jhipsterSampleApplication5App.movementsView.employeeCode">Employee Code</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="firstName">
+              <div class="d-flex">
+                <span jhiTranslate="jhipsterSampleApplication5App.movementsView.firstName">First Name</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="lastName">
+              <div class="d-flex">
+                <span jhiTranslate="jhipsterSampleApplication5App.movementsView.lastName">Last Name</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="chipcode1">
+              <div class="d-flex">
+                <span jhiTranslate="jhipsterSampleApplication5App.movementsView.chipcode1">Chipcode 1</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="chipcode2">
+              <div class="d-flex">
+                <span jhiTranslate="jhipsterSampleApplication5App.movementsView.chipcode2">Chipcode 2</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="modelCode">
+              <div class="d-flex">
+                <span jhiTranslate="jhipsterSampleApplication5App.movementsView.modelCode">Model Code</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="modelDescription">
+              <div class="d-flex">
+                <span jhiTranslate="jhipsterSampleApplication5App.movementsView.modelDescription">Model Description</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="sizeCode">
+              <div class="d-flex">
+                <span jhiTranslate="jhipsterSampleApplication5App.movementsView.sizeCode">Size Code</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="sizeDescription">
+              <div class="d-flex">
+                <span jhiTranslate="jhipsterSampleApplication5App.movementsView.sizeDescription">Size Description</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="indicator">
+              <div class="d-flex">
+                <span jhiTranslate="jhipsterSampleApplication5App.movementsView.indicator">Indicator</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (movementsView of movementsViews(); track trackId(movementsView)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/movements-view', movementsView.id, 'view']">{{ movementsView.id }}</a>
+              </td>
+              <td>{{ movementsView.datetime | formatMediumDatetime }}</td>
+              <td>{{ movementsView.conveyorCode }}</td>
+              <td>{{ movementsView.conveyorDescription }}</td>
+              <td>{{ movementsView.operation }}</td>
+              <td>{{ movementsView.employeeCode }}</td>
+              <td>{{ movementsView.firstName }}</td>
+              <td>{{ movementsView.lastName }}</td>
+              <td>{{ movementsView.chipcode1 }}</td>
+              <td>{{ movementsView.chipcode2 }}</td>
+              <td>{{ movementsView.modelCode }}</td>
+              <td>{{ movementsView.modelDescription }}</td>
+              <td>{{ movementsView.sizeCode }}</td>
+              <td>{{ movementsView.sizeDescription }}</td>
+              <td>{{ movementsView.indicator }}</td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/movements-view', movementsView.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a [routerLink]="['/movements-view', movementsView.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(movementsView)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (movementsViews().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page, totalItems, itemsPerPage }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems"
+          [page]="page"
+          [pageSize]="itemsPerPage"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        />
+      </div>
+    </div>
+  }
+</div>
