@@ -1,0 +1,88 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (movementsView(); as movementsViewRef) {
+      <div>
+        <h2 data-cy="movementsViewDetailsHeading">
+          <span jhiTranslate="jhipsterSampleApplication5App.movementsView.detail.title">Movements View</span>
+        </h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ movementsViewRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="jhipsterSampleApplication5App.movementsView.datetime">Datetime</span></dt>
+          <dd>
+            <span>{{ movementsViewRef.datetime | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="jhipsterSampleApplication5App.movementsView.conveyorCode">Conveyor Code</span></dt>
+          <dd>
+            <span>{{ movementsViewRef.conveyorCode }}</span>
+          </dd>
+          <dt><span jhiTranslate="jhipsterSampleApplication5App.movementsView.conveyorDescription">Conveyor Description</span></dt>
+          <dd>
+            <span>{{ movementsViewRef.conveyorDescription }}</span>
+          </dd>
+          <dt><span jhiTranslate="jhipsterSampleApplication5App.movementsView.operation">Operation</span></dt>
+          <dd>
+            <span>{{ movementsViewRef.operation }}</span>
+          </dd>
+          <dt><span jhiTranslate="jhipsterSampleApplication5App.movementsView.employeeCode">Employee Code</span></dt>
+          <dd>
+            <span>{{ movementsViewRef.employeeCode }}</span>
+          </dd>
+          <dt><span jhiTranslate="jhipsterSampleApplication5App.movementsView.firstName">First Name</span></dt>
+          <dd>
+            <span>{{ movementsViewRef.firstName }}</span>
+          </dd>
+          <dt><span jhiTranslate="jhipsterSampleApplication5App.movementsView.lastName">Last Name</span></dt>
+          <dd>
+            <span>{{ movementsViewRef.lastName }}</span>
+          </dd>
+          <dt><span jhiTranslate="jhipsterSampleApplication5App.movementsView.chipcode1">Chipcode 1</span></dt>
+          <dd>
+            <span>{{ movementsViewRef.chipcode1 }}</span>
+          </dd>
+          <dt><span jhiTranslate="jhipsterSampleApplication5App.movementsView.chipcode2">Chipcode 2</span></dt>
+          <dd>
+            <span>{{ movementsViewRef.chipcode2 }}</span>
+          </dd>
+          <dt><span jhiTranslate="jhipsterSampleApplication5App.movementsView.modelCode">Model Code</span></dt>
+          <dd>
+            <span>{{ movementsViewRef.modelCode }}</span>
+          </dd>
+          <dt><span jhiTranslate="jhipsterSampleApplication5App.movementsView.modelDescription">Model Description</span></dt>
+          <dd>
+            <span>{{ movementsViewRef.modelDescription }}</span>
+          </dd>
+          <dt><span jhiTranslate="jhipsterSampleApplication5App.movementsView.sizeCode">Size Code</span></dt>
+          <dd>
+            <span>{{ movementsViewRef.sizeCode }}</span>
+          </dd>
+          <dt><span jhiTranslate="jhipsterSampleApplication5App.movementsView.sizeDescription">Size Description</span></dt>
+          <dd>
+            <span>{{ movementsViewRef.sizeDescription }}</span>
+          </dd>
+          <dt><span jhiTranslate="jhipsterSampleApplication5App.movementsView.indicator">Indicator</span></dt>
+          <dd>
+            <span>{{ movementsViewRef.indicator }}</span>
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/movements-view', movementsViewRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

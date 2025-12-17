@@ -1,0 +1,336 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        id="jhi-movements-view-heading"
+        data-cy="MovementsViewCreateUpdateHeading"
+        jhiTranslate="jhipsterSampleApplication5App.movementsView.home.createOrEditLabel"
+      >
+        Create or edit a Movements View
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="jhipsterSampleApplication5App.movementsView.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" for="field_datetime" jhiTranslate="jhipsterSampleApplication5App.movementsView.datetime"
+            >Datetime</label
+          >
+          <div class="d-flex">
+            <input
+              id="field_datetime"
+              data-cy="datetime"
+              type="datetime-local"
+              class="form-control"
+              name="datetime"
+              formControlName="datetime"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        @let conveyorCodeRef = editForm.get('conveyorCode')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_conveyorCode" jhiTranslate="jhipsterSampleApplication5App.movementsView.conveyorCode"
+            >Conveyor Code</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="conveyorCode"
+            id="field_conveyorCode"
+            data-cy="conveyorCode"
+            formControlName="conveyorCode"
+          />
+          @if (conveyorCodeRef.invalid && (conveyorCodeRef.dirty || conveyorCodeRef.touched)) {
+            <div>
+              @if (editForm.get('conveyorCode')?.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '10' }"
+                  >This field cannot be longer than 10 characters.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        @let conveyorDescriptionRef = editForm.get('conveyorDescription')!;
+        <div class="mb-3">
+          <label
+            class="form-label"
+            for="field_conveyorDescription"
+            jhiTranslate="jhipsterSampleApplication5App.movementsView.conveyorDescription"
+            >Conveyor Description</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="conveyorDescription"
+            id="field_conveyorDescription"
+            data-cy="conveyorDescription"
+            formControlName="conveyorDescription"
+          />
+          @if (conveyorDescriptionRef.invalid && (conveyorDescriptionRef.dirty || conveyorDescriptionRef.touched)) {
+            <div>
+              @if (editForm.get('conveyorDescription')?.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '50' }"
+                  >This field cannot be longer than 50 characters.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        @let operationRef = editForm.get('operation')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_operation" jhiTranslate="jhipsterSampleApplication5App.movementsView.operation"
+            >Operation</label
+          >
+          <input type="number" class="form-control" name="operation" id="field_operation" data-cy="operation" formControlName="operation" />
+          @if (operationRef.invalid && (operationRef.dirty || operationRef.touched)) {
+            <div>
+              @if (editForm.get('operation')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('operation')?.errors?.number"
+                jhiTranslate="entity.validation.number"
+                >This field should be a number.</small
+              >
+            </div>
+          }
+        </div>
+
+        @let employeeCodeRef = editForm.get('employeeCode')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_employeeCode" jhiTranslate="jhipsterSampleApplication5App.movementsView.employeeCode"
+            >Employee Code</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="employeeCode"
+            id="field_employeeCode"
+            data-cy="employeeCode"
+            formControlName="employeeCode"
+          />
+          @if (employeeCodeRef.invalid && (employeeCodeRef.dirty || employeeCodeRef.touched)) {
+            <div>
+              @if (editForm.get('employeeCode')?.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '20' }"
+                  >This field cannot be longer than 20 characters.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        @let firstNameRef = editForm.get('firstName')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_firstName" jhiTranslate="jhipsterSampleApplication5App.movementsView.firstName"
+            >First Name</label
+          >
+          <input type="text" class="form-control" name="firstName" id="field_firstName" data-cy="firstName" formControlName="firstName" />
+          @if (firstNameRef.invalid && (firstNameRef.dirty || firstNameRef.touched)) {
+            <div>
+              @if (editForm.get('firstName')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+              }
+              @if (editForm.get('firstName')?.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '50' }"
+                  >This field cannot be longer than 50 characters.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        @let lastNameRef = editForm.get('lastName')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_lastName" jhiTranslate="jhipsterSampleApplication5App.movementsView.lastName"
+            >Last Name</label
+          >
+          <input type="text" class="form-control" name="lastName" id="field_lastName" data-cy="lastName" formControlName="lastName" />
+          @if (lastNameRef.invalid && (lastNameRef.dirty || lastNameRef.touched)) {
+            <div>
+              @if (editForm.get('lastName')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+              }
+              @if (editForm.get('lastName')?.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '50' }"
+                  >This field cannot be longer than 50 characters.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        @let chipcode1Ref = editForm.get('chipcode1')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_chipcode1" jhiTranslate="jhipsterSampleApplication5App.movementsView.chipcode1"
+            >Chipcode 1</label
+          >
+          <input type="text" class="form-control" name="chipcode1" id="field_chipcode1" data-cy="chipcode1" formControlName="chipcode1" />
+          @if (chipcode1Ref.invalid && (chipcode1Ref.dirty || chipcode1Ref.touched)) {
+            <div>
+              @if (editForm.get('chipcode1')?.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '50' }"
+                  >This field cannot be longer than 50 characters.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        @let chipcode2Ref = editForm.get('chipcode2')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_chipcode2" jhiTranslate="jhipsterSampleApplication5App.movementsView.chipcode2"
+            >Chipcode 2</label
+          >
+          <input type="text" class="form-control" name="chipcode2" id="field_chipcode2" data-cy="chipcode2" formControlName="chipcode2" />
+          @if (chipcode2Ref.invalid && (chipcode2Ref.dirty || chipcode2Ref.touched)) {
+            <div>
+              @if (editForm.get('chipcode2')?.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '50' }"
+                  >This field cannot be longer than 50 characters.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        @let modelCodeRef = editForm.get('modelCode')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_modelCode" jhiTranslate="jhipsterSampleApplication5App.movementsView.modelCode"
+            >Model Code</label
+          >
+          <input type="text" class="form-control" name="modelCode" id="field_modelCode" data-cy="modelCode" formControlName="modelCode" />
+          @if (modelCodeRef.invalid && (modelCodeRef.dirty || modelCodeRef.touched)) {
+            <div>
+              @if (editForm.get('modelCode')?.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '20' }"
+                  >This field cannot be longer than 20 characters.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        @let modelDescriptionRef = editForm.get('modelDescription')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_modelDescription" jhiTranslate="jhipsterSampleApplication5App.movementsView.modelDescription"
+            >Model Description</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="modelDescription"
+            id="field_modelDescription"
+            data-cy="modelDescription"
+            formControlName="modelDescription"
+          />
+          @if (modelDescriptionRef.invalid && (modelDescriptionRef.dirty || modelDescriptionRef.touched)) {
+            <div>
+              @if (editForm.get('modelDescription')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+              }
+              @if (editForm.get('modelDescription')?.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '100' }"
+                  >This field cannot be longer than 100 characters.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        @let sizeCodeRef = editForm.get('sizeCode')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_sizeCode" jhiTranslate="jhipsterSampleApplication5App.movementsView.sizeCode"
+            >Size Code</label
+          >
+          <input type="text" class="form-control" name="sizeCode" id="field_sizeCode" data-cy="sizeCode" formControlName="sizeCode" />
+          @if (sizeCodeRef.invalid && (sizeCodeRef.dirty || sizeCodeRef.touched)) {
+            <div>
+              @if (editForm.get('sizeCode')?.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '20' }"
+                  >This field cannot be longer than 20 characters.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        @let sizeDescriptionRef = editForm.get('sizeDescription')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_sizeDescription" jhiTranslate="jhipsterSampleApplication5App.movementsView.sizeDescription"
+            >Size Description</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="sizeDescription"
+            id="field_sizeDescription"
+            data-cy="sizeDescription"
+            formControlName="sizeDescription"
+          />
+          @if (sizeDescriptionRef.invalid && (sizeDescriptionRef.dirty || sizeDescriptionRef.touched)) {
+            <div>
+              @if (editForm.get('sizeDescription')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+              }
+              @if (editForm.get('sizeDescription')?.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '50' }"
+                  >This field cannot be longer than 50 characters.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        @let indicatorRef = editForm.get('indicator')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_indicator" jhiTranslate="jhipsterSampleApplication5App.movementsView.indicator"
+            >Indicator</label
+          >
+          <input type="number" class="form-control" name="indicator" id="field_indicator" data-cy="indicator" formControlName="indicator" />
+          @if (indicatorRef.invalid && (indicatorRef.dirty || indicatorRef.touched)) {
+            <div>
+              @if (editForm.get('indicator')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('indicator')?.errors?.number"
+                jhiTranslate="entity.validation.number"
+                >This field should be a number.</small
+              >
+            </div>
+          }
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban" />&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save" />&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

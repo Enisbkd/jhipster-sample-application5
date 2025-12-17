@@ -1,0 +1,37 @@
+{
+  "jhipsterSampleApplication5App": {
+    "movementsView": {
+      "home": {
+        "title": "Movements Views",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Movements View",
+        "createOrEditLabel": "Create or edit a Movements View",
+        "notFound": "No Movements Views found"
+      },
+      "created": "A new Movements View is created with identifier {{ param }}",
+      "updated": "A Movements View is updated with identifier {{ param }}",
+      "deleted": "A Movements View is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Movements View {{ id }}?"
+      },
+      "detail": {
+        "title": "Movements View"
+      },
+      "id": "ID",
+      "datetime": "Datetime",
+      "conveyorCode": "Conveyor Code",
+      "conveyorDescription": "Conveyor Description",
+      "operation": "Operation",
+      "employeeCode": "Employee Code",
+      "firstName": "First Name",
+      "lastName": "Last Name",
+      "chipcode1": "Chipcode 1",
+      "chipcode2": "Chipcode 2",
+      "modelCode": "Model Code",
+      "modelDescription": "Model Description",
+      "sizeCode": "Size Code",
+      "sizeDescription": "Size Description",
+      "indicator": "Indicator"
+    }
+  }
+}
